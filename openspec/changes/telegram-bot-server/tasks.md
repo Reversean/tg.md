@@ -41,4 +41,4 @@
 
 ## Workflow follow-up
 
-- Archive the change in the `Finalize telegram-bot-server` task after the merge request stack merges.
+- Archive the change in the `Finalize telegram-bot-server` task after the pull request stack merges.

@@ -293,4 +293,4 @@ Check: every script runs as documented in a fresh clone; the README is followed 
 - [`bun run` may not load `.env` for a package script (open Bun issue #23962)] -> The run instructions are verified in a fresh clone; they also show how to export the variables in a service unit, which does not depend on `.env`.
 - [New Bot API methods reach the server only after grammY releases them] -> The dependency is pinned and updated with every Bot API release; a method missing from the library can still be called through the raw client with a type assertion.
 - [Running as a service] -> The server exits with a failure status on permanent failures and with a success status on a stop. A service unit restarts it on failure: `Restart=on-failure`; it sets the two variables in `Environment=`; it sends `SIGTERM` to stop it.
-- [C4 diagrams have a fixed light style] -> They are hard to read under a dark theme in the merge request. Accepted.
+- [C4 diagrams have a fixed light style] -> They are hard to read under a dark theme in the pull request. Accepted.
