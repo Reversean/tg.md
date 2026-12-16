@@ -4,7 +4,7 @@ title: Propose notex-adapter
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:49:00Z'
+updated_date: '2026-12-16T22:59:00Z'
 labels: []
 dependencies:
   - TASK-6
@@ -23,12 +23,12 @@ Propose the OpenSpec change `notex-adapter`: proposal, specs, design and impleme
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Proposal: openspec/changes/notex-adapter/proposal.md on spec/notex-adapter states why the adapter comes after the message feature, names the new capability notex-notes, lists no modified capability, and excludes invitation links, custom host names, child notes, media upload and any change to the resource adapter contract; verify by reading the file and running openspec validate notex-adapter
-- [ ] #2 Specs: specs/notex-notes/spec.md under the change holds 12 requirements with SHALL and WHEN/THEN scenarios, without internal names, on the links read, the document, its title, the inline formatting, each kind of block, the block not shown, the five reasons and the report to the operator; verify with openspec validate notex-adapter --strict and a read of the file
-- [ ] #3 Design: design.md shows the system context (C4Context), the components (C4Component), the ordinary run of a mention with a note address (sequenceDiagram) and the lifecycle of a read (stateDiagram-v2) as inline Mermaid, states the platform facts of the NoteX service and of Telegram with sources and the contract and check of each part, and links decision-23 to decision-28; verify by reading design.md and checking that each linked decision path exists
-- [ ] #4 Tasks: tasks.md lists eight stages in dependency order that verify the shape of a real note first, whose checkboxes each name a component and a check, and lands the tests and docs in the stage that owes them; verify by reading tasks.md against design.md
+- [ ] #1 Proposal: openspec/changes/notex-adapter/proposal.md on spec/notex-adapter states why the adapter comes after the message feature, names the new capability notex-notes, lists no modified capability, and excludes invitation links, custom host names, child notes, media upload, a rendering of any other kind of block and any change to the resource adapter contract; verify by reading the file and running openspec validate notex-adapter
+- [ ] #2 Specs: specs/notex-notes/spec.md under the change holds 10 requirements with 41 scenarios, each stated as SHALL and WHEN/THEN, without internal names, on the links read, the document, its title, the inline formatting, headings, paragraphs and lists, every other block named, the five reasons and the report to the operator; verify with openspec validate notex-adapter --strict and a read of the file
+- [ ] #3 Design: design.md shows the system context (C4Context), the components (C4Component), the ordinary run of a mention with a note address (sequenceDiagram) and the lifecycle of a read (stateDiagram-v2) as inline Mermaid, states the platform facts of the NoteX service on the answer of the public test note and of Telegram with sources and the contract and check of each part, and links decision-23, decision-25 to decision-28 and decision-32; verify by reading design.md and checking that each linked decision path exists
+- [ ] #4 Tasks: tasks.md lists eight stages in dependency order whose eighteen checkboxes each name a component and a check, with fixtures from the public test note, and lands the tests and docs in the stage that owes them; verify by reading tasks.md against design.md
 - [ ] #5 decision-23 Claim a link only when it carries a complete note identifier: decision-23 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
-- [ ] #6 decision-24 Turn every block of a known kind into Markdown and name every other block: decision-24 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
+- [x] #6 decision-24 Turn every block of a known kind into Markdown and name every other block: decision-24 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #7 decision-25 Keep the inline formatting of a note as the tags Telegram supports: decision-25 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #8 decision-26 Fail with one of five short reasons and write the detail for the operator: decision-26 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #9 decision-27 Read a note with the means of the runtime and no new dependency: decision-27 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
@@ -37,7 +37,8 @@ Propose the OpenSpec change `notex-adapter`: proposal, specs, design and impleme
 - [x] #12 Invitation links: the owner confirms that an invitation link yields no result (decision-23), or asks for a result naming the problem as a new decision; verify the recorded answer under Open questions in the implementation notes of TASK-14
 - [x] #13 Line for a failed read: the owner confirms that the adapter writes one line per failed read next to the line of the message feature (decision-26), or asks to drop it as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
 - [x] #14 Shape of a real note: the owner provides a public test note and a note that is not published before implementation starts, or accepts that tasks 1.1 and 1.2 verify the shape first; verify the recorded answer under Open questions in the implementation notes of TASK-14
-- [ ] #15 Revision: decision-24 is replaced by a decision that turns the three default kinds of blocks into Markdown and names every other block, and the specs and design follow; verify with backlog decision list --plain and openspec validate notex-adapter --strict
+- [x] #15 Revision: decision-24 is replaced by a decision that turns the three default kinds of blocks into Markdown and names every other block, and the specs and design follow; verify with backlog decision list --plain and openspec validate notex-adapter --strict
+- [ ] #16 decision-32 Turn the three default kinds of blocks into Markdown and name every other block: decision-32 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -99,4 +100,31 @@ Answers of the owner, 2026-12-17.
 A failed read: the adapter writes its line for the operator (decision-26), because the output of the server is the only channel for the errors of the bot.
 
 Public test note: https://notex.so/note/pa70FsVja- , created for this change on 2026-12-16 with the three default kinds of blocks and their edge cases. Verified the same day without a login: `GET https://api.notex.so/note/pa70FsVja-` answers 200 with `note` (`id`, `createdAt`, `updatedAt`, `creatorId`, `content.blocks` of `type`, `data`, `id`), `accessRights` with `canEdit: false`, `tools` (the three default tools with their CDN source) and an empty `parents`. A note that is not published is left to tasks 1.1 and 1.2.
+
+---
+
+Revision of `notex-adapter` on `spec/notex-adapter`, on the revised `spec/raw-md-adapter`. Commits: specs `fbe2857`, decision `8f35b86`, design `0482bf2`, tasks `987d47f`, proposal `f68baad`. decision-32 replaces decision-24, which is superseded. `openspec validate notex-adapter --strict` passes.
+
+Revised artifacts: `specs/notex-notes/spec.md` (10 requirements, 41 scenarios: the two requirements on code, quotations, tables, images and files are gone, the placeholder requirement names the three default kinds, and an ampersand in a link address, the escaped punctuation of the test note and an emoji at the cut of a title are new scenarios); `design.md` (platform facts on the answer of the test note, a mapping table of the three default kinds and the placeholder, decision-32 linked in place of decision-24); `tasks.md` (8 stages, 18 checkboxes: the first stage keeps only the answer for a note that is not published, the fixtures follow the test note, the integration check reads a note written in the editor); `proposal.md` (paragraphs, headings and lists as what the chat receives, a rendering of any other kind of block outside the change).
+
+---
+
+Deviations of the revision:
+- The list of the test note holds its items as plain strings and no `meta`, while `@editorjs/list` 2.0.2, the package the catalogue names and serves, saves the items as objects with `content`, `meta` and `items`. The platform facts rest on the test note; the renderer reads both shapes, and task 8.2 verifies a list written in the editor of NoteX. The scenarios on the first number, the checklist and the nested item rest on the package and were not seen on a real note.
+- The inline markup on the test note carries no attributes; the classes, `target` and `rel` come from the packages. The adapter strips attributes, so both forms arrive as written.
+- The answer of the test note has no `parentNote` member, which the client code reads; the adapter uses `note` and `content.blocks` only.
+- decision-32 is recorded as proposed, as the revision asks, although the owner chose the scope; the record becomes accepted with the approval of the change.
+- The headings of the test note cover the levels 1 to 4; the requirement keeps the levels 1 to 6 of the package.
+
+---
+
+Open questions for the owner after the revision:
+- decision-32 and the standing decisions 23 and 25 to 28 are proposed. Accept or replace them before implementation starts.
+- A note that is not published: its answer is not verified. Provide one, or accept that task 1.1 verifies it first.
+- A note written in the editor of NoteX with a list: provide one for the integration check, or accept that task 8.2 asks for it then.
+- decision-4 (specification conventions) remains proposed and this change follows it; accept it, as TASK-2 #8 requires, before approving this change.
+
+---
+
+Verified on the public test note (2026-12-16, without a login): `GET https://api.notex.so/note/pa70FsVja-` answers 200 with `application/json` and an object of four members: `note` (`id`, `createdAt`, `updatedAt`, `creatorId`, `content.blocks` of eleven blocks, each `{ type, data, id }` with an identifier of ten characters), `accessRights` (`canEdit: false`), `tools` (`header`, `paragraph` and `list`, each with `id`, `name`, `title`, `exportName`, `isDefault`, `userId` and `source`) and `parents` (empty). The blocks: `header` `{ level, text }` with levels 1 to 4; `paragraph` `{ text }` with `<b>`, `<i>`, `<code>`, `<mark>` and `<a href>` without attributes, `&amp;` in the text and in an address, characters outside ASCII (Cyrillic, CJK, an emoji), stars, underscores, a hash, a pipe, brackets and a backslash; `list` `{ style, items }` with the items as strings, one unordered and one ordered, and no `meta`. Source: the answer of the test note.
 <!-- SECTION:NOTES:END -->
