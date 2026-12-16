@@ -1,9 +1,10 @@
 ---
 id: TASK-17
 title: Research extension loading
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-16T22:20:00Z'
+updated_date: '2026-12-16T22:26:00Z'
 labels:
   - spike:research
   - spike:prototype
