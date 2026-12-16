@@ -4,7 +4,7 @@ title: Propose telegram-bot-server
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:32:00Z'
+updated_date: '2026-12-16T22:49:00Z'
 labels: []
 dependencies: []
 references:
@@ -47,7 +47,6 @@ Artifacts: `proposal.md` (why the base comes first, new capabilities `personal-s
 
 ---
 Deviations:
-- Context7 quota was exceeded; the tooling research (grammY, Mermaid, Bun, Biome) was done from the official documentation and web search instead.
 - No merge request was opened and the task stays `In Progress`: the repository has no remote.
 - The Mermaid diagrams follow the official syntax (c4.html, sequenceDiagram, stateDiagram) but were not rendered: no local renderer exists. The notation-discovery catalogue was left unchanged because the fit in the actual destination (GitLab) is unverified.
 - No remote exists, so there were no updates of `main` or of the task branch to check before starting.

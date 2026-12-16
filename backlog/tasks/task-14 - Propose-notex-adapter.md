@@ -4,7 +4,7 @@ title: Propose notex-adapter
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:32:00Z'
+updated_date: '2026-12-16T22:49:00Z'
 labels: []
 dependencies:
   - TASK-6
@@ -53,7 +53,6 @@ Deviations:
 - No remote exists, so no pull request was opened and the task stays `In Progress`.
 - The change was planned in parallel with `raw-md-adapter`: the decisions were written inline in `design.md` during the run and recorded with the CLI after both runs ended; the branch was then rebased onto `spec/raw-md-adapter`.
 - `https://core.telegram.org/bots/api/rich-messages` serves a "Page not found" page with HTTP 200 on 2026-12-16; the section "Rich Message Formatting Options" lives in the main page at `https://core.telegram.org/bots/api#rich-message-formatting-options`. This change names the working address; the earlier changes that name the other address were left untouched.
-- Context7 answered "Monthly quota exceeded", so the Bun documentation was read on bun.com directly.
 - The Mermaid diagrams were parsed with Mermaid 11 in a headless DOM and not rendered, because no local renderer exists; the notation-discovery catalogue was left unchanged, as it lives outside the repository.
 - No real public note was available in this run. The shape of the answer rests on the client code of the app; the design records it as a risk and tasks 1.1 and 1.2 verify it first.
 - The NoteX account tools of the environment and its NoteX credential were not used; the planning rested on public information only.
