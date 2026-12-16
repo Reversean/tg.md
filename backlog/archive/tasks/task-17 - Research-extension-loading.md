@@ -4,7 +4,7 @@ title: Research extension loading
 status: In Progress
 assignee: []
 created_date: '2026-12-16T22:20:00Z'
-updated_date: '2026-12-16T22:26:00Z'
+updated_date: '2026-12-16T22:32:00Z'
 labels:
   - spike:research
   - spike:prototype
@@ -30,3 +30,18 @@ Record the results in a Backlog doc and propose the way, and how an extension re
 - [ ] #2 Backlog doc reports a prototype on Bun of at least the two most promising ways, with what worked and what broke
 - [ ] #3 Backlog decision proposes the way and how an extension receives its settings
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+---
+Decision of the owner, 2026-12-17: dynamically connected extensions are not needed in this round; decision-8 stays and is accepted. The research is cancelled before its doc and its decisions.
+
+Found before the stop by a prototype on Bun 1.4.5, with no written sources: dynamic `import()` of an installed package by name, of a TypeScript file outside the project, of a subprocess, and of a custom scheme through `Bun.plugin` with the `namespace` form all work. A compiled executable built with `bun build --compile` (about 90 MB) embeds the runtime, transpiles TypeScript from disk, resolves packages from the working directory and reads `.env` from the working directory. A package loaded by path needs its own `node_modules`; a types-only contract needs no copy; `bun add` fails on an unpublished peer dependency. Not researched: the forms of distribution, the settings of an extension, the established plugin systems.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Cancelled by the owner: adapters are built into the package of the server under decision-8. The prototype findings stay in the implementation notes for a later research.
+<!-- SECTION:FINAL_SUMMARY:END -->

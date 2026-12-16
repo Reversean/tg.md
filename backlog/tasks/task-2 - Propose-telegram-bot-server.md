@@ -4,7 +4,7 @@ title: Propose telegram-bot-server
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:20:00Z'
+updated_date: '2026-12-16T22:32:00Z'
 labels: []
 dependencies: []
 references:
@@ -33,11 +33,9 @@ Propose the OpenSpec change `telegram-bot-server`: proposal, specs, design and i
 - [ ] #9 decision-5 Implement the server in TypeScript on Bun: decision-5 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #10 decision-6 Access the Bot API through grammY: decision-6 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #11 decision-7 Receive updates by long polling: decision-7 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
-- [ ] #12 decision-8 Register extensions in a static list and enable them by name: decision-8 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
+- [x] #12 decision-8 Register extensions in a static list and enable them by name: decision-8 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #13 decision-9 Take settings from environment variables: decision-9 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #14 decision-10 License the server under the MIT License: decision-10 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
-- [ ] #15 Spike TASK-17 Research extension loading: backlog/docs holds the research doc that compares the ways to add an extension to a personal copy in the planned stack, with a prototype of the most promising ways, and backlog/decisions holds the proposed decision on the way and on how an extension receives settings; verify with backlog doc list --plain and backlog decision list --plain
-- [ ] #16 Revision after TASK-17: extension-hosting and personal-server follow the accepted decision on how extensions are loaded and configured, design.md and tasks.md follow, decision-8 is superseded, and openspec validate telegram-bot-server --strict passes; verify with openspec validate telegram-bot-server --strict and backlog decision list --plain
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -70,4 +68,7 @@ Verified platform facts (official Telegram Bot API documentation, 2026-12-16):
 - Limits: one message per second per chat, 20 per minute per group, about 30 per second overall; flood control answers 429 with `retry_after`. Sources: https://core.telegram.org/bots/faq#my-bot-is-hitting-limits-how-do-i-avoid-this, https://core.telegram.org/bots/api/types/responseparameters
 
 Library facts: grammY 1.48.0 advertises Bot API 10.5 in its README; `bot.start()` and `bot.stop()` were read in `src/bot.ts` (retries on network errors, 5xx and 429; rethrow on 401 and 409; `deleteWebhook` at start; `Bot.token` public).
+
+---
+Decision of the owner, 2026-12-17: decision-8 stays. Extensions are registered in the static list and adapters are built into the package of the server; dynamically connected extensions are not needed in this round. Decision-8 is accepted and the research spike TASK-17 is cancelled.
 <!-- SECTION:NOTES:END -->
