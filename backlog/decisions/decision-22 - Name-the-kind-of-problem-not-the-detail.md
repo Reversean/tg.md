@@ -2,7 +2,7 @@
 id: decision-22
 title: Name the kind of problem, not the detail
 date: '2026-12-16T22:13:00Z'
-status: proposed
+status: superseded
 ---
 ## Context
 

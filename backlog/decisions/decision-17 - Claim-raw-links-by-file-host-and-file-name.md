@@ -2,7 +2,7 @@
 id: decision-17
 title: Claim raw links by file host and file name
 date: '2026-12-16T22:13:00Z'
-status: proposed
+status: superseded
 ---
 ## Context
 
