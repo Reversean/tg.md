@@ -2,21 +2,21 @@
 
 ## Why
 
-The message feature of `inline-rich-md` reads a link through resource adapters, and none reads NoteX: a Telegram user who mentions the bot with the address of a public NoteX note gets no result. A note is a list of blocks stored as JSON, not a Markdown file, so it needs an adapter of its own that turns every block into Markdown.
+The message feature of `inline-rich-md` reads a link through resource adapters, and none reads NoteX: a Telegram user who mentions the bot with the address of a public NoteX note gets no result. A note is a list of blocks stored as JSON, not a Markdown file, so it needs an adapter of its own that turns its paragraphs, headings and lists into Markdown.
 
 ## What Changes
 
-- A resource adapter as an extension: a Telegram user mentions the bot with the address of a public NoteX note and the chat receives the note as a rich Markdown message sent by that user. Headings, paragraphs, lists, code, quotations, tables, warnings and rules become Markdown; images, attached files, link blocks and embedded content become links; the inline formatting of the note stays.
-- A block the adapter cannot turn into Markdown becomes one short line that names the block and links to the note; the rest of the note is shown.
+- A resource adapter as an extension: a Telegram user mentions the bot with the address of a public NoteX note and the chat receives the paragraphs, headings and lists of the note as a rich Markdown message sent by that user, with the inline formatting of the note kept.
+- Every other block of the note, such as code, a table or an image, becomes one short line that names the block and links to the note; the rest of the note is shown.
 - The note is read without an account in NoteX. The operator enables the adapter by name and provides no setting.
 - A note that is not found, not public, empty or unreadable, or a NoteX that cannot be reached, yields one result that names the problem, and the output of the server names the cause for the operator.
-- Not in this change: invitation links, which need a login and add the reader to the note; notes under a custom host name; child notes; media upload; and any change to the resource adapter contract or to the message feature.
+- Not in this change: invitation links, which need a login and add the reader to the note; notes under a custom host name; child notes; media upload; a rendering of any other kind of block; and any change to the resource adapter contract or to the message feature.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `notex-notes`: what a Telegram user gets when the mention carries the address of a public NoteX note: the note as a rich message, its blocks as Markdown, a block it cannot show named, and the problem named when the note cannot be read; what the operator gets when a read fails.
+- `notex-notes`: what a Telegram user gets when the mention carries the address of a public NoteX note: the note as a rich message, its paragraphs, headings and lists as Markdown, every other block named, and the problem named when the note cannot be read; what the operator gets when a read fails.
 
 ### Modified Capabilities
 
