@@ -1,9 +1,10 @@
 ---
 id: TASK-2
 title: Propose telegram-bot-server
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
+updated_date: '2026-12-16T21:13:00Z'
 labels: []
 dependencies: []
 references:
