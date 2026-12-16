@@ -4,13 +4,13 @@ title: Propose inline-rich-md
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T21:54:00Z'
+updated_date: '2026-12-16T22:20:00Z'
 labels: []
 dependencies:
   - TASK-2
-parent_task_id: TASK-5
 references:
   - openspec/changes/inline-rich-md
+parent_task_id: TASK-5
 type: docs
 ordinal: 6000
 ---
@@ -33,7 +33,7 @@ Propose the OpenSpec change `inline-rich-md`: proposal, specs, design and implem
 - [ ] #8 decision-14 Cut a document at the rich message limit and say so: decision-14 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #9 decision-15 Shape the resource adapter contract as claims and read: decision-15 on the branch is proposed and becomes accepted, or is replaced, before raw-md-adapter is planned; verify with backlog decision list --plain
 - [ ] #10 decision-16 Offer no result for an unsupported link and one naming the problem for an unreadable link: decision-16 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
-- [ ] #11 Typed Markdown of at most 256 characters after a mention: the owner confirms that the limit suits this round, or names a second input for longer text as a new decision; verify the recorded answer under Open questions in the implementation notes of TASK-6
+- [x] #11 Typed Markdown of at most 256 characters after a mention: the owner confirms that the limit suits this round, or names a second input for longer text as a new decision; verify the recorded answer under Open questions in the implementation notes of TASK-6
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -73,4 +73,7 @@ Verified platform facts (official Telegram Bot API documentation, 2026-12-17):
 - Current Bot API version 10.5 (2026-11-22). Source: https://core.telegram.org/bots/api-changelog
 
 Library facts: grammY 1.48.0 (`src/context.ts`) exposes the filter query `inline_query`, `ctx.inlineQuery` and `ctx.answerInlineQuery(results, other, signal)`, which calls `api.answerInlineQuery(ctx.inlineQuery.id, ...)`; `@grammyjs/types` 5.2.0 (`inline.ts`, `rich.ts`) carries `InlineQueryResultArticle`, `InputRichMessageContent` with `rich_message: InputRichMessage<never>`, and `InputRichMessage` with `markdown`, `html`, `blocks`, `media`. Sources: https://github.com/grammyjs/grammY/blob/main/src/context.ts, https://github.com/grammyjs/types/blob/main/inline.ts, https://github.com/grammyjs/types/blob/main/rich.ts
+
+---
+Answer of the owner, 2026-12-17, to the open question on typed Markdown: the limit of 256 characters is a limit of Telegram on inline queries and suits this round; no second input for longer text is planned in this round. The rich message that reaches the chat keeps the platform limit of 32768 characters and 500 blocks, which decision-14 handles.
 <!-- SECTION:NOTES:END -->
