@@ -1,14 +1,13 @@
 # Tasks
 
-## 1. Shape of a real note
+## 1. What remains open of a real note
 
-- [ ] 1.1 Read a public note of the owner with one unauthenticated request to the note service and record the fields of the answer in the implementation notes of the Backlog task; verify the answer carries `note` with `content.blocks` of typed blocks, the inline markup and the attachment addresses as the platform facts of the design state, or report the difference to the owner before any fixture is written.
-- [ ] 1.2 Read a note of the owner that is not published with the same request; record the status and the body in the implementation notes; verify the status is one that the failure mapping of the design covers, or report it to the owner.
+- [ ] 1.1 Read a note of the owner that is not published with one unauthenticated request to the note service and record the status and the body in the implementation notes of the Backlog task; verify the status is one that the failure mapping of the design covers, or report it to the owner.
 
 ## 2. Fake note service and fixtures
 
 - [ ] 2.1 Implement the fake note service as an in-process HTTP server that answers `GET /note/<id>` from the script of a test with a note, a status with a body, a non-JSON body or no answer until the test ends it, and records the path, the method and the headers of every call; verify a unit test obtains each scripted answer through `fetch` of the runtime and reads the recorded headers.
-- [ ] 2.2 Write the fixture notes from the data shapes of the design: one per row of the mapping table, one with every form of inline markup, one that mixes known kinds with an unknown kind and a raw HTML block, and one without content; verify a unit test loads every fixture and asserts the kind and the fields of each block.
+- [ ] 2.2 Write the fixture notes from the answer of the public test note and its variations: its headings of levels 1 to 4, its paragraphs with every form of inline markup and punctuation, its unordered and ordered list, one list in the shape the package saves, one note that mixes the three kinds with a code block, an image and an unknown kind between them, and one without content; verify a unit test loads every fixture and asserts the kind and the fields of each block.
 
 ## 3. Link matcher
 
@@ -16,8 +15,8 @@
 
 ## 4. Inline step
 
-- [ ] 4.1 Implement the element handling of `inline` with the HTML rewriter of the runtime: the six tags kept without attributes, an `a` kept with a web, mail or phone address, a relative address resolved against the NoteX site, any other address dropped to its text, a line break tag turned into a line break, script-like and media elements removed and every other element unwrapped; verify unit tests assert the output for a paragraph with each tag, a relative link, a `mailto:` link, a script link, a fragment, a line break, a `span` and a script element.
-- [ ] 4.2 Implement the text handler of `inline` and the set of escaped characters in one module, with the characters that begin a line escaped at the start of a block; verify unit tests assert the escaped output for every character of the set, for an entity and for a tag-like text.
+- [ ] 4.1 Implement the element handling of `inline` with the HTML rewriter of the runtime: the six tags kept without attributes, an `a` kept with a web, mail or phone address and its entities decoded, a relative address resolved against the NoteX site, any other address dropped to its text, a line break tag turned into a line break, script-like and media elements removed and every other element unwrapped; verify unit tests assert the output for the paragraphs of the test note with each tag and with a link whose address holds an ampersand, for a relative link, a `mailto:` link, a script link, a fragment, a line break, a `span` and a script element.
+- [ ] 4.2 Implement the text handler of `inline` and the set of escaped characters in one module, a backslash first, with the characters that begin a line escaped at the start of a block; verify unit tests assert the escaped output for every character of the set, for an entity, for characters outside ASCII and for a tag-like text.
 - [ ] 4.3 Implement the plain mode of `inline`; verify a unit test asserts the plain text of the paragraph of 4.1.
 
 ## 5. Reader
@@ -28,12 +27,10 @@
 
 ## 6. Document
 
-- [ ] 6.1 Implement the title of the document: the plain text of the first block on one line, cut to 50 characters, "Untitled" without text; verify unit tests assert the title of a heading, of a bold first block, of a long first block and of an empty first block.
-- [ ] 6.2 Implement the rendering of heading, paragraph and the list styles ordered, unordered and checklist with nested items, and of `nestedList` and `checklist`; verify unit tests assert the Markdown of one fixture per kind, an ordered list that starts at 3, a checklist, a nested list, and that a block without content is left out.
-- [ ] 6.3 Implement the rendering of code, quotation, table, warning and delimiter; verify unit tests assert the Markdown of each, a fence longer than the backticks inside the code, a table with and without a header row, and the placeholder for a table of more than 20 columns.
-- [ ] 6.4 Implement the rendering of image, attached file, link block and embedded content, with a relative address resolved against the service address; verify unit tests assert the Markdown of each and the placeholder for an image without an address.
-- [ ] 6.5 Implement the placeholder for every other kind and the failure "The note is empty"; verify unit tests assert the placeholder with its link to the note between two paragraphs for an unknown kind and for raw HTML, and the failure for the fixture without content.
-- [ ] 6.6 Implement `toDocument` as the composition of the title and the blocks in their order, separated by one blank line, through the inline step; verify a unit test asserts the whole document of the mixed fixture, title and Markdown block by block.
+- [ ] 6.1 Implement the title of the document: the plain text of the first block on one line, cut to 50 characters counted in code points, "Untitled" without text; verify unit tests assert the title of a heading, of a bold first block, of an empty first block, of a long first block and of a long first block with an emoji at the cut.
+- [ ] 6.2 Implement the rendering of heading, paragraph and the list styles ordered, unordered and checklist with nested items, for items as strings and as objects; verify unit tests assert the Markdown of one fixture per kind, the two lists of the test note, an ordered list that starts at 3, a checklist, a nested list, and that a block without content is left out.
+- [ ] 6.3 Implement the placeholder for every other kind and the failure "The note is empty"; verify unit tests assert the placeholder with its link to the note for a code block, an image and an unknown kind between a paragraph and a list, and the failure for the fixture without content.
+- [ ] 6.4 Implement `toDocument` as the composition of the title and the blocks in their order, separated by one blank line, through the inline step; verify a unit test asserts the whole document of the mixed fixture, title and Markdown block by block.
 
 ## 7. Extension
 
@@ -43,7 +40,7 @@
 ## 8. Integration checks
 
 - [ ] 8.1 Run `bun run lint`, `bun run format` and `bun run typecheck` on the final tree; verify each passes.
-- [ ] 8.2 Follow the README once from a fresh clone with a test bot and the public note of the owner: mention the bot with the note address, with the address of a note that does not exist and with a note address while the adapter is not enabled; verify the chat receives the note sent by the user with the bot credited, that the inline formatting, the escaped characters and the media links render as written, that the missing note yields the result naming the problem and that the disabled adapter yields no result, and record the result and every character whose escape Telegram shows in the implementation notes of the Backlog task.
+- [ ] 8.2 Follow the README once from a fresh clone with a test bot, the public test note of the owner and a note written in the editor of NoteX: mention the bot with the address of each note, with the address of a note that does not exist and with a note address while the adapter is not enabled; verify the chat receives the two notes sent by the user with the bot credited, that the inline formatting, the characters outside ASCII and the escaped characters render as written, that the list of the note written in the editor arrives as a list, that the missing note yields the result naming the problem and that the disabled adapter yields no result, and record the result, the shape of the list written in the editor and every character whose escape Telegram shows in the implementation notes of the Backlog task.
 
 ## Workflow follow-up
 
