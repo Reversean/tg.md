@@ -4,4 +4,4 @@
 
 An operator runs a personal copy of the server. A developer extends the bot with extensions; a resource adapter is an extension that turns a link into a Markdown document.
 
-The repository keeps the tool and its planning together. The root checkout on `main` holds the Backlog task state and the harness. Every result - specifications, decisions, docs and code - is developed in git worktrees under `worktrees/` and reaches `main` through a merge request. One change is delivered as a stack of merge requests.
+The repository keeps the tool and its planning together. The root checkout on `main` holds the Backlog task state and the harness. Every result - specifications, decisions, docs and code - is developed in git worktrees under `worktrees/` and reaches `main` through a pull request. One change is delivered as a stack of pull requests.

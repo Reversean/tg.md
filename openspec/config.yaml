@@ -52,5 +52,5 @@ rules:
     - Never describe in decisions routine details and rules that follow from an existing choice beside relevant contract or flow
   tasks:
     - Always group tasks by what works after each stage, in dependency order
-    - Give each checkbox one verifiable result, naming its component and check. Group checkboxes into delivery tasks in Backlog rather than treating each checkbox as an MR.
+    - Give each checkbox one verifiable result, naming its component and check. Group checkboxes into delivery tasks in Backlog rather than treating each checkbox as a PR.
     - List remaining implementation and verification work, not settled decisions or instructions for writing the plan.

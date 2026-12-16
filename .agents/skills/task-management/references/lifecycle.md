@@ -13,16 +13,16 @@ stateDiagram-v2
     [*] --> s1
     s0 --> s1 : promote
     s1 --> s2
-    s2 --> s3 : MR open
+    s2 --> s3 : PR open
     s3 --> s2 : changes required
-    s3 --> s4 : MR merged + AC checked
+    s3 --> s4 : PR merged + AC checked
     s4 --> [*]
 ```
 
 - Create tasks as drafts unless asked otherwise. Promote a draft only when asked or required. When work starts, promote the draft and add its initial dependencies and references.
 - Always use plain task titles without Markdown or redundant numbering. Keep task status current and leave `ordinal` unset.
-- Move the task to `Review` when its MR is open, and back to `In Progress` when the review requires changes.
-- Before marking a task `Done`, check that its MR is merged and all its ACs are met and checked off.
+- Move the task to `Review` when its PR is open, and back to `In Progress` when the review requires changes.
+- Before marking a task `Done`, check that its PR is merged and all its ACs are met and checked off.
 
 ## Implementation notes
 

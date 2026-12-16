@@ -32,20 +32,20 @@ Before managing project tasks, read the [task-management skill](.agents/skills/t
 
 # Version control
 
-The root checkout stays on `main`: commit task state and harness changes there. Every result - specifications, decisions, docs and code - reaches `main` only through a merge request.
+The root checkout stays on `main`: commit task state and harness changes there. Every result - specifications, decisions, docs and code - reaches `main` only through a pull request.
 
 - Always check updates for `main` and for the task branch before starting any job
 - Always develop a result on a task branch in a worktree under `worktrees/`
 - Before editing, verify that `git rev-parse --show-toplevel` and `git branch --show-current` match the task's expected worktree and branch; stop if either differs
 - Always clean stale worktrees
-- Always use `glab` to access MRs and CI
+- Always use `gh` to access PRs and CI
 - Never push changes to any branches except your own working branches
 
 ## Commits
 
 - Always use conventional commits message format
 
-## Merge requests
+## Pull requests
 
-- Always deliver one change as one stack of MRs and merge it from the specification branch up
-- Always list the MRs of the stack in each of its descriptions with the `stack` template
+- Always deliver one change as one stack of PRs and merge it from the specification branch up
+- Always list the PRs of the stack in each of its descriptions with the `stack` template
