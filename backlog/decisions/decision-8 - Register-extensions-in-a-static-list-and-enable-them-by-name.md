@@ -2,7 +2,7 @@
 id: decision-8
 title: Register extensions in a static list and enable them by name
 date: '2026-12-16T21:25:00Z'
-status: proposed
+status: accepted
 ---
 ## Context
 
