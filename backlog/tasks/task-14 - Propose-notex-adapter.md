@@ -35,8 +35,8 @@ Propose the OpenSpec change `notex-adapter`: proposal, specs, design and impleme
 - [ ] #10 decision-28 Title the result with the text of the first block as NoteX does: decision-28 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [x] #11 Blocks beyond the default kinds: the owner confirms that the adapter turns the 14 kinds of the catalogue of NoteX into Markdown and names every other block (decision-24), or restricts the scope to the three default kinds as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
 - [x] #12 Invitation links: the owner confirms that an invitation link yields no result (decision-23), or asks for a result naming the problem as a new decision; verify the recorded answer under Open questions in the implementation notes of TASK-14
-- [ ] #13 Line for a failed read: the owner confirms that the adapter writes one line per failed read next to the line of the message feature (decision-26), or asks to drop it as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
-- [ ] #14 Shape of a real note: the owner provides a public test note and a note that is not published before implementation starts, or accepts that tasks 1.1 and 1.2 verify the shape first; verify the recorded answer under Open questions in the implementation notes of TASK-14
+- [x] #13 Line for a failed read: the owner confirms that the adapter writes one line per failed read next to the line of the message feature (decision-26), or asks to drop it as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
+- [x] #14 Shape of a real note: the owner provides a public test note and a note that is not published before implementation starts, or accepts that tasks 1.1 and 1.2 verify the shape first; verify the recorded answer under Open questions in the implementation notes of TASK-14
 - [ ] #15 Revision: decision-24 is replaced by a decision that turns the three default kinds of blocks into Markdown and names every other block, and the specs and design follow; verify with backlog decision list --plain and openspec validate notex-adapter --strict
 <!-- AC:END -->
 
@@ -92,4 +92,11 @@ Runtime fact: Bun 1.4.5 documents `HTMLRewriter`, built on the HTML rewriter of 
 
 ---
 Answers of the owner, 2026-12-17: for now the adapter is limited to the three default kinds of blocks (paragraph, header, list), and every other block is named; decision-24 is replaced accordingly. An invitation link yields no result (decision-23). The fixed address of the NoteX service is accepted for now, because a note can be read in no other way. Open: the line for a failed read (decision-26) and a public test note.
+
+---
+Answers of the owner, 2026-12-17.
+
+A failed read: the adapter writes its line for the operator (decision-26), because the output of the server is the only channel for the errors of the bot.
+
+Public test note: https://notex.so/note/pa70FsVja- , created for this change on 2026-12-16 with the three default kinds of blocks and their edge cases. Verified the same day without a login: `GET https://api.notex.so/note/pa70FsVja-` answers 200 with `note` (`id`, `createdAt`, `updatedAt`, `creatorId`, `content.blocks` of `type`, `data`, `id`), `accessRights` with `canEdit: false`, `tools` (the three default tools with their CDN source) and an empty `parents`. A note that is not published is left to tasks 1.1 and 1.2.
 <!-- SECTION:NOTES:END -->
