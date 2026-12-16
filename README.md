@@ -1,6 +1,6 @@
-# Telegram Rich MD
+# tg.md
 
-`tg-rich-md` is a Telegram bot that sends rich Markdown messages on behalf of the user. In any chat, a user mentions the bot together with Markdown text or a link, and the chat receives a message with real headings, lists, tables, formulas and code - without Telegram Premium.
+`tg.md` is a Telegram bot that sends rich Markdown messages on behalf of the user. In any chat, a user mentions the bot together with Markdown text or a link, and the chat receives a message with real headings, lists, tables, formulas and code - without Telegram Premium.
 
 An operator runs a personal copy of the server. A developer extends the bot with extensions; a resource adapter is an extension that turns a link into a Markdown document.
 
