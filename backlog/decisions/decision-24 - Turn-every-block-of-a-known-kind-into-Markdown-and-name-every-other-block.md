@@ -2,7 +2,7 @@
 id: decision-24
 title: Turn every block of a known kind into Markdown and name every other block
 date: '2026-12-16T22:21:00Z'
-status: proposed
+status: superseded
 ---
 ## Context
 
