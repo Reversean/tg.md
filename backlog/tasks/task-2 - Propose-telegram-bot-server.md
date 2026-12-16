@@ -7,6 +7,7 @@ created_date: '2026-12-16T21:05:00Z'
 updated_date: '2026-12-16T21:32:00Z'
 labels: []
 dependencies: []
+parent_task_id: TASK-1
 references:
   - openspec/changes/telegram-bot-server
 type: docs

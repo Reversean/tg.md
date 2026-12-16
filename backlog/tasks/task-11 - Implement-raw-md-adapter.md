@@ -8,6 +8,7 @@ labels: []
 dependencies:
   - TASK-10
   - TASK-7
+parent_task_id: TASK-9
 references:
   - openspec/changes/raw-md-adapter
 type: feature

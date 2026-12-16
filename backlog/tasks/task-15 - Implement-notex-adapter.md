@@ -8,6 +8,7 @@ labels: []
 dependencies:
   - TASK-14
   - TASK-7
+parent_task_id: TASK-13
 references:
   - openspec/changes/notex-adapter
 type: feature

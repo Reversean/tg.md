@@ -8,6 +8,7 @@ labels: []
 dependencies:
   - TASK-6
   - TASK-3
+parent_task_id: TASK-5
 references:
   - openspec/changes/inline-rich-md
 type: feature

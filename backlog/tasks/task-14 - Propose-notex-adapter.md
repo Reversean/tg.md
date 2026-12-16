@@ -8,6 +8,7 @@ updated_date: '2026-12-16T21:55:00Z'
 labels: []
 dependencies:
   - TASK-6
+parent_task_id: TASK-13
 references:
   - openspec/changes/notex-adapter
 type: docs

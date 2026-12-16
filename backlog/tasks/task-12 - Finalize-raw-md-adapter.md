@@ -7,6 +7,7 @@ created_date: '2026-12-16T21:05:00Z'
 labels: []
 dependencies:
   - TASK-11
+parent_task_id: TASK-9
 references:
   - openspec/changes/raw-md-adapter
 type: docs

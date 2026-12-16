@@ -8,6 +8,7 @@ updated_date: '2026-12-16T21:54:00Z'
 labels: []
 dependencies:
   - TASK-2
+parent_task_id: TASK-5
 references:
   - openspec/changes/inline-rich-md
 type: docs

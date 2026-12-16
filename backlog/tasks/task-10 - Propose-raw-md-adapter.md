@@ -8,6 +8,7 @@ updated_date: '2026-12-16T22:17:00Z'
 labels: []
 dependencies:
   - TASK-6
+parent_task_id: TASK-9
 references:
   - openspec/changes/raw-md-adapter
 type: docs
