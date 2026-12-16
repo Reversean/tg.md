@@ -2,7 +2,7 @@
 id: decision-30
 title: Request public addresses only and check every redirect
 date: '2026-12-16T22:41:00Z'
-status: proposed
+status: accepted
 ---
 ## Context
 
