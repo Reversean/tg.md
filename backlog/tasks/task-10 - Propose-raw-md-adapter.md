@@ -4,13 +4,14 @@ title: Propose raw-md-adapter
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:17:00Z'
+updated_date: '2026-12-16T22:20:00Z'
 labels: []
 dependencies:
   - TASK-6
-parent_task_id: TASK-9
+  - TASK-17
 references:
   - openspec/changes/raw-md-adapter
+parent_task_id: TASK-9
 type: docs
 ordinal: 10000
 ---
@@ -34,9 +35,10 @@ Propose the OpenSpec change `raw-md-adapter`: proposal, specs, design and implem
 - [ ] #9 decision-21 Deliver a long file in part and read it no further than a bound: decision-21 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #10 decision-22 Name the kind of problem, not the detail: decision-22 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #11 Open question, web page link of a file: the adapter reads raw links only and a user copies the Raw link (decision-17); the owner confirms this, or asks for the web page link through its raw redirect; verify the recorded answer under Open questions in the implementation notes of this task
-- [ ] #12 Open question, a second raw file host: only the raw file host of GitHub is claimed (decision-17); the owner confirms that another host comes as its own change through raw-markdown-links, or names a host for this change; verify the recorded answer under Open questions in the implementation notes of this task
+- [x] #12 Open question, a second raw file host: only the raw file host of GitHub is claimed (decision-17); the owner confirms that another host comes as its own change through raw-markdown-links, or names a host for this change; verify the recorded answer under Open questions in the implementation notes of this task
 - [ ] #13 Open question, HTML headings: a file whose headings are HTML tags is titled with its file name (decision-20); the owner confirms this, or asks that HTML headings count; verify the recorded answer under Open questions in the implementation notes of this task
 - [ ] #14 Open question, the parser dependency: decision-19 adds mdast-util-from-markdown and keeps the message feature without a parser; the owner accepts the dependency, or chooses the regular-expression alternative of the record; verify the recorded answer under Open questions in the implementation notes of this task
+- [ ] #15 Revision after TASK-17: decision-17 is replaced by a decision that lets the operator configure the addresses the adapter reads, and the specs and design follow; verify with backlog decision list --plain and openspec validate raw-md-adapter --strict
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -87,4 +89,7 @@ Runtime and library, experiments on 2026-12-17 in a directory outside the reposi
 - Bun 1.4.5: `fetch` follows redirects by default and reports the final address in `response.url`; `redirect: "manual"` answers the 3xx itself; a body arrives in chunks that may exceed any bound by themselves (a 1000-byte body arrived as one chunk); the body read of an aborted request throws `AbortError`; an unreachable host rejects with `TypeError`.
 - `mdast-util-from-markdown` 2.1.0, the current version on npm, on Bun 1.4.5: `link`, `image`, `definition` and `html` nodes carry offsets into the source and the decoded `url`; a code block and a code span yield no link node; an in-document link is reported with the url `#title`, which is why in-document links are excluded from the resolution; a table row is read as a paragraph without the GitHub extensions and its link is found. Sources: https://github.com/syntax-tree/mdast-util-from-markdown, https://npmjs.com/package/mdast-util-from-markdown
 - Mermaid 11 parses the four diagrams of design.md: two C4, one sequence, one state diagram.
+
+---
+Answer of the owner, 2026-12-17, to the open question on a second raw file host: the addresses an adapter reads become a setting of the adapter that the operator configures. The research on how extensions are loaded and configured (TASK-17) comes first; decision-17 is replaced with its result, together with the settings of an extension in `telegram-bot-server`.
 <!-- SECTION:NOTES:END -->
