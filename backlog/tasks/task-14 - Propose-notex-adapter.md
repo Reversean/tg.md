@@ -1,15 +1,17 @@
 ---
 id: TASK-14
 title: Propose notex-adapter
-status: In Progress
+status: Review
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:59:00Z'
+updated_date: '2026-12-16T23:01:00Z'
 labels: []
 dependencies:
   - TASK-6
 references:
   - openspec/changes/notex-adapter
+  - worktrees/spec-notex-adapter
+  - https://github.com/Reversean/tg.md/pull/4
 parent_task_id: TASK-13
 type: docs
 ordinal: 14000

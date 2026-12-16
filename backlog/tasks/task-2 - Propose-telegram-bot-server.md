@@ -1,14 +1,16 @@
 ---
 id: TASK-2
 title: Propose telegram-bot-server
-status: In Progress
+status: Review
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:49:00Z'
+updated_date: '2026-12-16T23:01:00Z'
 labels: []
 dependencies: []
 references:
   - openspec/changes/telegram-bot-server
+  - worktrees/spec-telegram-bot-server
+  - https://github.com/Reversean/tg.md/pull/1
 parent_task_id: TASK-1
 type: docs
 ordinal: 2000
