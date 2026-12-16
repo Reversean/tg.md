@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Lets a Telegram user mention the bot with the address of a public NoteX note and have the chat receive the note as a rich Markdown message, or learn why the note cannot be read.
+Lets a Telegram user mention the bot with the address of a public NoteX note and have the chat receive the paragraphs, headings and lists of the note as a rich Markdown message, or learn why the note cannot be read.
 
 ## ADDED Requirements
 
@@ -57,15 +57,15 @@ The resource adapter SHALL read a public note without an account in NoteX and SH
 
 ### Requirement: Returns the note as a Markdown document
 
-The resource adapter SHALL return the note as a Markdown document in the rich Markdown dialect of Telegram, with absolute links: every block it can show, in the order of the note, and nothing added.
+The resource adapter SHALL return the note as a Markdown document in the rich Markdown dialect of Telegram, with absolute links: every paragraph, heading and list of the note, in the order of the note, every other block named as not shown, and nothing added.
 
 Invariant: for a note with blocks `b1` to `bn`, the document is `b1` to `bn` in their order, each as Markdown or as the line of the requirement "Names a block it cannot show"; the document carries nothing else.
 
 #### Scenario: Document returned
 
-- **WHEN** the adapter reads a public note of three paragraphs
+- **WHEN** the adapter reads a public note of a heading and three paragraphs
 - **THEN** the result carries the title of the note
-- **AND** the chat receives the three paragraphs in their order when the user picks the result
+- **AND** the chat receives the heading and the three paragraphs in their order when the user picks the result
 
 #### Scenario: Whole note returned
 
@@ -75,7 +75,7 @@ Invariant: for a note with blocks `b1` to `bn`, the document is `b1` to `bn` in 
 
 ### Requirement: Titles the result with the title of the note
 
-The resource adapter SHALL title the document with the text of the first block of the note, on one line and without formatting, or with "Untitled" when the first block carries no text. A text longer than one line of the result list SHALL be cut to its beginning.
+The resource adapter SHALL title the document with the text of the first block of the note, on one line and without formatting, or with "Untitled" when the first block carries no text. A text longer than one line of the result list SHALL be cut to its beginning, with every character whole.
 
 #### Scenario: Title from the first block
 
@@ -97,6 +97,11 @@ The resource adapter SHALL title the document with the text of the first block o
 - **WHEN** the first block of the note carries a text longer than one line of the result list
 - **THEN** the result is titled with the beginning of the text
 
+#### Scenario: Long title with an emoji
+
+- **WHEN** the first block of the note carries a long text with an emoji where the cut falls
+- **THEN** the result is titled with the beginning of the text, and the emoji is whole or absent
+
 ### Requirement: Keeps the inline formatting of a note
 
 The resource adapter SHALL keep the inline formatting of a note: bold, italic, underline, inline code, marked text and links stay in the Markdown, and a link keeps its address. Text that the rich Markdown of Telegram would read as formatting or as a tag SHALL stay as written.
@@ -111,6 +116,11 @@ The resource adapter SHALL keep the inline formatting of a note: bold, italic, u
 - **WHEN** a block carries a link with its text
 - **THEN** the chat receives the link text as a link to the same address
 
+#### Scenario: Link with an ampersand in its address
+
+- **WHEN** a block carries a link whose address holds an ampersand
+- **THEN** the chat receives the link to the same address, with the ampersand
+
 #### Scenario: Relative link
 
 - **WHEN** a block carries a link written relative to the NoteX site
@@ -123,7 +133,7 @@ The resource adapter SHALL keep the inline formatting of a note: bold, italic, u
 
 #### Scenario: Text that looks like formatting
 
-- **WHEN** a block carries the text `*not italic*`, two underscores and the tag-like text `<x>`
+- **WHEN** a block carries stars, underscores, an ampersand, a hash, a pipe, brackets, a backslash and the tag-like text `<x>`
 - **THEN** the chat receives all of them as written
 
 #### Scenario: Line break inside a block
@@ -179,98 +189,25 @@ The resource adapter SHALL turn a list of the note into a list of the Markdown: 
 - **WHEN** the note holds a list whose second item carries a nested list
 - **THEN** the chat receives the nested list under the second item
 
-### Requirement: Turns code, quotations, tables, warnings and rules into Markdown
-
-The resource adapter SHALL turn a code block of the note into a code block, a quotation into a block quotation followed by its caption, a warning into a block quotation with its title in bold, a table into a table of the Markdown, and a delimiter into a horizontal rule.
-
-#### Scenario: Code block
-
-- **WHEN** the note holds a code block of several lines
-- **THEN** the chat receives the lines as one code block, written as in the note
-
-#### Scenario: Code with backticks
-
-- **WHEN** the note holds a code block that contains three backticks in a row
-- **THEN** the chat receives the code block whole, with the backticks inside it
-
-#### Scenario: Quotation with a caption
-
-- **WHEN** the note holds a quotation with a caption
-- **THEN** the chat receives a block quotation followed by the caption
-
-#### Scenario: Table with a header row
-
-- **WHEN** the note holds a table whose first row is a header
-- **THEN** the chat receives a table with that row as its header and the other rows as cells
-
-#### Scenario: Table without a header row
-
-- **WHEN** the note holds a table without a header row
-- **THEN** the chat receives a table with all rows as cells and no header text
-
-#### Scenario: Table too wide
-
-- **WHEN** the note holds a table with more columns than a rich message carries
-- **THEN** the chat receives the line that names the block as not shown
-
-#### Scenario: Warning
-
-- **WHEN** the note holds a warning with a title and a message
-- **THEN** the chat receives a block quotation with the title in bold and the message
-
-#### Scenario: Delimiter
-
-- **WHEN** the note holds a delimiter
-- **THEN** the chat receives a horizontal rule
-
-### Requirement: Turns images, files, links and embedded content into links
-
-The resource adapter SHALL turn an image of the note into a reference to the image with its caption, an attached file into a link with its title, a link block into a link with its title, and embedded content into a link to its source. The chat SHALL receive each as a link and no media.
-
-#### Scenario: Image with a caption
-
-- **WHEN** the note holds an image with a caption
-- **THEN** the chat receives a link to the image with the caption as the link text
-- **AND** the message carries no image
-
-#### Scenario: Image without a caption
-
-- **WHEN** the note holds an image without a caption
-- **THEN** the chat receives a link to the image with the address of the image as the link text
-
-#### Scenario: Attached file
-
-- **WHEN** the note holds an attached file with a title
-- **THEN** the chat receives a link to the file with the title as the link text
-
-#### Scenario: Link block
-
-- **WHEN** the note holds a link block with a title and an address
-- **THEN** the chat receives the title as a link to the address
-
-#### Scenario: Embedded content
-
-- **WHEN** the note holds embedded content from another site
-- **THEN** the chat receives a link to the source of the content
-
-#### Scenario: Image without an address
-
-- **WHEN** the note holds an image without an address
-- **THEN** the chat receives the line that names the block as not shown
-
 ### Requirement: Names a block it cannot show
 
-A block of a kind the resource adapter cannot turn into Markdown SHALL become one short line in the document that says that a block is not shown, names its kind and carries a link to the note. The other blocks of the note SHALL be shown.
+A block of the note of a kind other than paragraph, heading and list, such as a code block, a table or an image, SHALL become one short line in the document that says that a block is not shown, names its kind and carries a link to the note. The other blocks of the note SHALL be shown.
+
+#### Scenario: Code block between two paragraphs
+
+- **WHEN** the note holds a code block between two paragraphs
+- **THEN** the chat receives the two paragraphs and, between them, a line that names the code block and links to the note
+
+#### Scenario: Image
+
+- **WHEN** the note holds an image
+- **THEN** the chat receives the line that names the image
+- **AND** the chat receives no link to the image and no image
 
 #### Scenario: Block of a kind the adapter does not know
 
-- **WHEN** the note holds a block of a kind the adapter does not know, between two paragraphs
-- **THEN** the chat receives the two paragraphs and, between them, a line that names the kind of the block and links to the note
-
-#### Scenario: Block of a kind the adapter leaves out
-
-- **WHEN** the note holds a block of raw HTML
-- **THEN** the chat receives the line that names the block as not shown
+- **WHEN** the note holds a block of a kind the adapter does not know, between a paragraph and a list
+- **THEN** the chat receives the paragraph and the list and, between them, a line that names the kind of the block and links to the note
 
 ### Requirement: Names the problem when a note cannot be read
 
