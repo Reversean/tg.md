@@ -1,32 +1,56 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Telegram Rich MD is a Telegram bot that sends rich Markdown messages on behalf of the user. In any chat, a user mentions the bot together with Markdown text or a link, and the chat receives a message with real headings, lists, tables, formulas and code - without Telegram Premium.
+  An operator runs a personal copy of the server. A developer extends the bot with extensions; a resource adapter is an extension that turns a link into a Markdown document.
+  Write artifacts in simplified technical English.
+  Don't overcomplicate things without reason.
+  State the content directly. Do not describe the instructions used to write,
+  organize, or shorten an artifact.
+  When referencing another artifact in the schema, link to the relevant section.
+  Keep supporting artifacts in the change directory. Link canonical Backlog
+  decision records separately.
+  Ground Telegram behaviour and limits in the official Telegram Bot API
+  documentation, and verify a limit before an obligation depends on it.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Track each change in Backlog. Read `.agents/skills/task-management/SKILL.md`
+  from the OpenSpec project root and follow its OpenSpec tracking reference
+  for the current phase.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+rules:
+  specs:
+    - Always split obligations that change independently (e.g. different cases, or different operations)
+    - Never split conditions and edge cases into extra requirements; keep them with obligations they verify
+    - Always ensure scenarios describe preconditions, actions, and outcomes unambiguously
+    - Always give each requirement a complete statement, invariants, and enough scenarios to verify its distinct behaviours
+    - Always describe authorization requirements when an obligation needs it
+    - Whenever possible, describe complex invariants using formal expressions in requirement description rather than fully traversing branches with scenarios
+    - Always keep each statement of requirement description on its own paragraph; use markdown formatting inside statement when suitable; never use formatting if it makes text less readable
+    - Specify externally observable obligations and constraints. Keep restrictions imposed only by the chosen implementation in the design.
+    - Never mention internal names in spec artifacts; instead of component names, concrete types, tool names, URL paths, event names, etc describe their essence as short and simple as possible
+    - Always write a requirement as value for its recipient, namely the Telegram user, the operator who runs a personal copy, or the developer who extends the bot
+  design:
+    - Always describe overall system impact overview first under context section; then describe changes by affected components; split change groups inside component sections
+    - Always let complexity of the change determine which subsections and clarifications earn their place
+    - Always lead design with the ordinary successful scenario; follow it from requirement to actor interaction, to component behaviour, its contracts, API, data model, and to tasks
+    - Use the `notation-discovery` skill before choosing how to describe structures, flows, schemas, or contracts. Use prose for rationale or when no suitable notation exists.
+    - Always let a diagram carry its section on its own, describing what the system consists of with C4, how a request travels with a sequence diagram, and how a lifecycle proceeds with a state machine
+    - Add text only for what a diagram cannot show, as a short note next to the element it clarifies; never restate a diagram in prose
+    - Keep notation sources editable. Inline them where the destination supports the notation; otherwise follow the catalogue's placement guidance.
+    - Describe deployment instructions in Risks section whenever significant details require mention
+    - Always follow one of a component's existing use cases from caller to result before proposing its usage or modification
+    - Never assume that components work as desired without a check
+    - Assign each behavior to one responsible component and state the contract and invariants it must preserve.
+    - Always record decisions for any significant change including changes to public contract, accepted conventions, tools, dependencies, independently deployed components
+    - Always record decisions with backlog; always reference them from decision section in design artifact as `[id](path) title`; never duplicate its content in design document
+    - Always record decisions explicitly made by user as "accepted"
+    - Always record decisions based on assumptions as "proposed"
+    - Always give each decision a single problem that it solves
+    - For complex decisions add considered options and research when suitable (either single or combined)
+    - Always describe considered options as actual alternatives and their consequences in this system; use a short decision and rationale for straightforward choices
+    - Always describe research as confirmed search or experimental results that explain why a credible alternative was rejected (if any presented) and why a particular option was chosen
+    - Never describe in decisions routine details and rules that follow from an existing choice beside relevant contract or flow
+  tasks:
+    - Always group tasks by what works after each stage, in dependency order
+    - Give each checkbox one verifiable result, naming its component and check. Group checkboxes into delivery tasks in Backlog rather than treating each checkbox as an MR.
+    - List remaining implementation and verification work, not settled decisions or instructions for writing the plan.
