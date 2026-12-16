@@ -1,9 +1,10 @@
 ---
 id: TASK-10
 title: Propose raw-md-adapter
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
+updated_date: '2026-12-16T21:55:00Z'
 labels: []
 dependencies:
   - TASK-6
