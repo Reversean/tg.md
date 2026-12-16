@@ -1,0 +1,4 @@
+root = true
+
+[*.{md,yml,yaml}]
+max_line_length = off
