@@ -4,7 +4,7 @@ title: Propose notex-adapter
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T22:24:00Z'
+updated_date: '2026-12-16T22:32:00Z'
 labels: []
 dependencies:
   - TASK-6
@@ -33,10 +33,11 @@ Propose the OpenSpec change `notex-adapter`: proposal, specs, design and impleme
 - [ ] #8 decision-26 Fail with one of five short reasons and write the detail for the operator: decision-26 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #9 decision-27 Read a note with the means of the runtime and no new dependency: decision-27 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #10 decision-28 Title the result with the text of the first block as NoteX does: decision-28 on the branch is proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
-- [ ] #11 Blocks beyond the default kinds: the owner confirms that the adapter turns the 14 kinds of the catalogue of NoteX into Markdown and names every other block (decision-24), or restricts the scope to the three default kinds as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
-- [ ] #12 Invitation links: the owner confirms that an invitation link yields no result (decision-23), or asks for a result naming the problem as a new decision; verify the recorded answer under Open questions in the implementation notes of TASK-14
+- [x] #11 Blocks beyond the default kinds: the owner confirms that the adapter turns the 14 kinds of the catalogue of NoteX into Markdown and names every other block (decision-24), or restricts the scope to the three default kinds as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
+- [x] #12 Invitation links: the owner confirms that an invitation link yields no result (decision-23), or asks for a result naming the problem as a new decision; verify the recorded answer under Open questions in the implementation notes of TASK-14
 - [ ] #13 Line for a failed read: the owner confirms that the adapter writes one line per failed read next to the line of the message feature (decision-26), or asks to drop it as a change of the specs; verify the recorded answer under Open questions in the implementation notes of TASK-14
 - [ ] #14 Shape of a real note: the owner provides a public test note and a note that is not published before implementation starts, or accepts that tasks 1.1 and 1.2 verify the shape first; verify the recorded answer under Open questions in the implementation notes of TASK-14
+- [ ] #15 Revision: decision-24 is replaced by a decision that turns the three default kinds of blocks into Markdown and names every other block, and the specs and design follow; verify with backlog decision list --plain and openspec validate notex-adapter --strict
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -89,4 +90,7 @@ Verified facts of Telegram (official Bot API documentation, "Rich Message Format
 - The documentation shows a backslash escape for one character (`\#hashtag`); the escaping of the other Markdown characters is verified with a test bot in task 8.2
 
 Runtime fact: Bun 1.4.5 documents `HTMLRewriter`, built on the HTML rewriter of Cloudflare: `on(selector, { element, text })` with `removeAttribute`, `remove`, `removeAndKeepContent` and `setInnerContent`; `transform` of a string is synchronous; `replace` on a text chunk escapes the text it writes. Tried on 1.4.5 with the markup of a paragraph: a line break tag needs a handler of its own. Source: https://bun.com/docs/runtime/html-rewriter
+
+---
+Answers of the owner, 2026-12-17: for now the adapter is limited to the three default kinds of blocks (paragraph, header, list), and every other block is named; decision-24 is replaced accordingly. An invitation link yields no result (decision-23). The fixed address of the NoteX service is accepted for now, because a note can be read in no other way. Open: the line for a failed read (decision-26) and a public test note.
 <!-- SECTION:NOTES:END -->
