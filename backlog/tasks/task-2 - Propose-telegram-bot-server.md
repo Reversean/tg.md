@@ -4,12 +4,12 @@ title: Propose telegram-bot-server
 status: In Progress
 assignee: []
 created_date: '2026-12-16T21:05:00Z'
-updated_date: '2026-12-16T21:32:00Z'
+updated_date: '2026-12-16T22:20:00Z'
 labels: []
 dependencies: []
-parent_task_id: TASK-1
 references:
   - openspec/changes/telegram-bot-server
+parent_task_id: TASK-1
 type: docs
 ordinal: 2000
 ---
@@ -36,6 +36,8 @@ Propose the OpenSpec change `telegram-bot-server`: proposal, specs, design and i
 - [ ] #12 decision-8 Register extensions in a static list and enable them by name: decision-8 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #13 decision-9 Take settings from environment variables: decision-9 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
 - [ ] #14 decision-10 License the server under the MIT License: decision-10 exists with status proposed and becomes accepted, or is replaced, before implementation starts; verify with backlog decision list --plain
+- [ ] #15 Spike TASK-17 Research extension loading: backlog/docs holds the research doc that compares the ways to add an extension to a personal copy in the planned stack, with a prototype of the most promising ways, and backlog/decisions holds the proposed decision on the way and on how an extension receives settings; verify with backlog doc list --plain and backlog decision list --plain
+- [ ] #16 Revision after TASK-17: extension-hosting and personal-server follow the accepted decision on how extensions are loaded and configured, design.md and tasks.md follow, decision-8 is superseded, and openspec validate telegram-bot-server --strict passes; verify with openspec validate telegram-bot-server --strict and backlog decision list --plain
 <!-- AC:END -->
 
 ## Implementation Notes
